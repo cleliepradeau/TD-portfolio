@@ -1,0 +1,23 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import projects from "../../database/projects.json";
+
+const project = projects.find(p => p.slug === "projet-3");
+
+if (!project) throw new Error("Projet introuvable");
+---
+
+<ProjectLayout project={project}>
+
+    <div class="grid items-center gap-10 md:grid-cols-2">
+
+        <div>
+            <h1 class="mb-8 text-5xl">{project.name}</h1>
+            <p>{project.description}</p>
+        </div>
+
+        <img src={project.image} alt={project.name} />
+
+    </div>
+
+</ProjectLayout>

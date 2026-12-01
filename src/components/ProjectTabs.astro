@@ -1,0 +1,93 @@
+---
+import projects from "../database/projects.json";
+
+const { current } = Astro.props;
+const defaultCategory = current.categories[0];
+---
+
+<nav
+    id="project-tabs"
+    data-category={defaultCategory}
+    class="flex items-end overflow-x-auto"
+    aria-label="Projets de la catégorie"
+>
+
+    {projects.map(project => (
+        <a
+            href={`/projets/${project.slug}/?categorie=${defaultCategory}`}
+            data-categories={project.categories.join(",")}
+            data-slug={project.slug}
+            aria-current={project.slug === current.slug ? "page" : undefined}
+            class:list={[
+                "project-tab relative isolate h-[85px] w-[220px] shrink-0",
+                !project.categories.includes(defaultCategory) && "hidden"
+            ]}
+            style={`color: ${["#4B1118", "#A5425D", "#000000"].includes(project.color) ? "#FFF3F3" : "#000000"}`}
+        >
+
+            <svg
+                viewBox="0 0 220 85"
+                preserveAspectRatio="none"
+                class="absolute inset-0 -z-10 h-full w-full"
+                aria-hidden="true"
+            >
+                <path
+                    fill={project.color}
+                    d="M0 85 V35 Q0 0 35 0 H100
+                       C125 0 160 85 200 85 H220 Z"
+                />
+            </svg>
+
+            <span class="absolute left-7 top-6 max-w-[115px] truncate text-lg">
+                {project.name}
+            </span>
+
+        </a>
+    ))}
+
+</nav>
+
+<style>
+    .project-tab {
+        margin-right: -25px;
+    }
+
+    .project-tab[aria-current="page"] {
+        z-index: 2;
+    }
+
+    .project-tab:focus-visible {
+        outline: none;
+        text-decoration: underline;
+    }
+</style>
+
+<script>
+    const nav = document.querySelector("#project-tabs");
+
+    if (nav) {
+        const tabs = nav.querySelectorAll(".project-tab");
+
+        const requested = new URLSearchParams(location.search)
+            .get("categorie");
+
+        const current = nav.querySelector('[aria-current="page"]');
+
+        const categories = current
+            ?.getAttribute("data-categories")
+            ?.split(",") || [];
+
+        const category = requested && categories.includes(requested)
+            ? requested
+            : nav.getAttribute("data-category") || "";
+
+        tabs.forEach(tab => {
+            const categories = (tab.getAttribute("data-categories") || "").split(",");
+            const slug = tab.getAttribute("data-slug");
+
+            tab.classList.toggle("hidden", !categories.includes(category));
+
+            tab.setAttribute("href", `/projets/${slug}/?categorie=${category}`);
+        });
+    }
+</script>

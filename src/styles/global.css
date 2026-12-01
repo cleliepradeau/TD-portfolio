@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+    /* Couleurs */
+    --color-noir: #000000;
+    --color-bordeaux: #4B1118;
+    --color-taupe: #9C777B;
+    --color-prune: #A5425D;
+    --color-rose: #FF73A2;
+    --color-blanc-rose: #FFF3F3;
+
+    /* Typographies */
+    --font-canora: "canora-frente", cursive;
+    --font-inter: "Inter", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    min-width: 320px;
+    background-color: var(--color-bordeaux);
+}

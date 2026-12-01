@@ -1,0 +1,84 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import FolderNavigation from '../components/FolderNavigation.astro';
+---
+
+<Layout title="Portfolio - Clélie Pradeau">
+
+    <section id="portfolio" class="relative h-svh overflow-hidden bg-bordeaux">
+
+        <div id="hero-section" class="absolute inset-0 flex items-center justify-center">
+
+            <svg viewBox="0 0 576 410" class="block h-auto w-full max-w-[1400px]">
+
+                <!-- Dossier prune -->
+                <path
+                    class="fill-prune hero-folder"
+                    d="M57 66 Q58 43 86 45 L164 48 Q181 48 199 65
+                       L246 86 L503 135 Q531 138 530 162 L523 337
+                       Q522 363 495 362 L78 294 Q49 290 50 269 Z"
+                />
+
+                <!-- Dossier taupe -->
+                <path
+                    class="fill-taupe hero-folder"
+                    d="M57 162 Q56 137 84 134 L318 85 L359 69
+                       Q370 64 384 65 L467 64 Q497 64 496 88
+                       L491 320 Q491 345 465 347 L99 372
+                       Q71 374 70 347 Z"
+                />
+
+                <!-- Dossier rose -->
+                <path
+                    class="fill-rose hero-folder"
+                    d="M116 71 Q119 47 146 50 L225 57 Q240 58 253 69
+                       L276 87 Q286 94 310 94 L490 106
+                       Q519 108 516 133 L500 319 Q499 344 472 342
+                       L134 307 Q108 304 108 280 Z"
+                />
+
+                <!-- Dossier principal -->
+                <g class="hero-folder">
+
+                    <path
+                        class="fill-blanc-rose"
+                        d="M80 91 Q80 69 109 69 H194 Q209 69 225 80
+                           L242 91 Q251 95 264 95 H454
+                           Q484 95 484 120 V307 Q484 332 454 332
+                           H109 Q80 332 80 309 Z"
+                    />
+
+                    <text
+                        x="282"
+                        y="240"
+                        text-anchor="middle"
+                        class="fill-bordeaux font-canora font-normal not-italic"
+                        font-size="108"
+                    >
+                        Portfolio
+                    </text>
+
+                    <text
+                        x="114"
+                        y="304"
+                        class="fill-bordeaux font-inter font-bold"
+                        font-size="14"
+                    >
+                        <tspan x="114" dy="0">CLÉLIE</tspan>
+                        <tspan x="114" dy="13">PRADEAU</tspan>
+                    </text>
+
+                </g>
+
+            </svg>
+
+            <h1 class="sr-only">Portfolio - Clélie Pradeau</h1>
+
+        </div>
+
+        <FolderNavigation />
+
+    </section>
+
+</Layout>

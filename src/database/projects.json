@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "projet-1",
+    "name": "Projet 1",
+    "categories": ["graphisme"],
+    "color": "#FF73A2",
+    "description": "Description du premier projet.",
+    "image": "https://placehold.co/600x800?text=Projet+1",
+    "technologies": ["Illustrator", "Photoshop"]
+  },
+  {
+    "slug": "projet-2",
+    "name": "Projet 2",
+    "categories": ["graphisme", "communication"],
+    "color": "#4B1118",
+    "description": "Description du deuxième projet.",
+    "image": "https://placehold.co/600x800?text=Projet+2",
+    "technologies": ["Figma", "Illustrator"]
+  },
+  {
+    "slug": "projet-3",
+    "name": "Projet 3",
+    "categories": ["graphisme", "webdesign"],
+    "color": "#9C777B",
+    "description": "Description du troisième projet.",
+    "image": "https://placehold.co/600x800?text=Projet+3",
+    "technologies": ["Figma", "Astro"]
+  }
+]

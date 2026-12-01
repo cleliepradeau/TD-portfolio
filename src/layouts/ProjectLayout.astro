@@ -1,0 +1,36 @@
+
+---
+import Layout from "./Layout.astro";
+import ProjectTabs from "../components/ProjectTabs.astro";
+
+const { project } = Astro.props;
+
+const textColor = ["#4B1118", "#A5425D", "#000000"]
+    .includes(project.color)
+    ? "#FFF3F3"
+    : "#000000";
+---
+
+<Layout title={project.name}>
+
+    <section class="flex min-h-svh flex-col bg-white">
+
+        <a
+            href="/?dossiers=1"
+            class="w-fit px-6 py-5 text-bordeaux transition-transform hover:-translate-x-1"
+        >
+            ← Retour aux dossiers
+        </a>
+
+        <ProjectTabs current={project} />
+
+        <article
+            class="flex-1 rounded-tr-[45px] p-8 md:p-16"
+            style={`background-color: ${project.color}; color: ${textColor}`}
+        >
+            <slot />
+        </article>
+
+    </section>
+
+</Layout>

@@ -1,0 +1,44 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import projects from "../../database/projects.json";
+
+export function getStaticPaths() {
+    const categories = [
+        "graphisme",
+        "webdesign",
+        "communication",
+        "motion-design"
+    ];
+
+    return categories.map((category) => ({
+        params: { category }
+    }));
+}
+
+const { category } = Astro.params;
+
+const selection = projects.filter(project =>
+    project.categories.includes(category)
+);
+
+if (selection.length > 0) {
+    return Astro.redirect(
+        `/projets/${selection[0].slug}/?categorie=${category}`
+    );
+}
+---
+
+<Layout title="Portfolio">
+
+    <section class="flex min-h-svh flex-col items-center justify-center gap-6 text-blanc-rose">
+
+        <p>Aucun projet pour le moment.</p>
+
+        <a href="/?dossiers=1">
+            ← Retour aux dossiers
+        </a>
+
+    </section>
+
+</Layout>

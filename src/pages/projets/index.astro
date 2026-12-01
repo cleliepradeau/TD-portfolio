@@ -1,0 +1,32 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import projects from "../../database/projects.json";
+---
+
+<Layout title="Tous les projets">
+
+    <section class="min-h-svh bg-bordeaux p-10 text-blanc-rose">
+
+        <a href="/?dossiers=1">← Retour aux dossiers</a>
+
+        <h1 class="my-10 text-4xl">Tous les projets</h1>
+
+        <div class="grid gap-6 md:grid-cols-3">
+
+            {projects.map(project => (
+                <a
+                    href={`/projets/${project.slug}/`}
+                    class="rounded-xl bg-blanc-rose p-4 text-bordeaux"
+                >
+                    <img src={project.image} alt={project.name} />
+
+                    <h2 class="mt-4 text-xl">{project.name}</h2>
+                </a>
+            ))}
+
+        </div>
+
+    </section>
+
+</Layout>

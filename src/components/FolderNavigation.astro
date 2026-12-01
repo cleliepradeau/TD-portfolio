@@ -1,0 +1,181 @@
+
+---
+const folders = [
+    { title: "Graphisme", category: "graphisme", color: "fill-rose", x: 43, y: 63, rotation: -9, size: 19, reverse: false },
+    { title: "Webdesign", category: "webdesign", color: "fill-taupe", x: 394, y: 38, rotation: -13, size: 19, reverse: true },
+    { title: "Clélie Pradeau", category: "clelie", color: "fill-blanc-rose", x: 211, y: 151, rotation: -16, size: 16, reverse: false },
+    { title: "Communication", category: "communication", color: "fill-taupe", x: 104, y: 273, rotation: 9, size: 15, reverse: true },
+    { title: "Motion design", category: "motion-design", color: "fill-prune", x: 393, y: 249, rotation: 16, size: 16, reverse: false },
+];
+---
+
+<section id="folder-section" class="absolute inset-0 flex items-center justify-center invisible">
+
+    <svg viewBox="0 0 576 410" class="block h-auto w-full max-w-[1400px]">
+
+        {folders.map((folder) => (
+            <g transform={`translate(${folder.x} ${folder.y})`}>
+
+                <g class="falling-folder">
+
+                    <a
+                        href={folder.category !== "clelie" ? `/categories/${folder.category}/` : undefined}
+                        aria-label={folder.title}
+                        class:list={[
+                            "folder-link",
+                            folder.category !== "clelie" && "cursor-pointer"
+                        ]}
+                    >
+
+                        <g class="folder-feedback">
+                            <g transform={`rotate(${folder.rotation} 70 45)`}>
+
+                                <path
+                                    class={folder.color}
+                                    transform={folder.reverse ? "translate(140 0) scale(-1 1)" : undefined}
+                                    d="M0 12 Q0 2 10 2 H34 Q40 2 45 7
+                                       L50 10 Q53 12 60 12 H130
+                                       Q140 12 140 22 V81 Q140 91 130 91
+                                       H10 Q0 91 0 81 Z"
+                                />
+
+                                <text
+                                    x="70" y="70"
+                                    text-anchor="middle"
+                                    font-size={folder.size + 4}
+                                    class:list={[
+                                        "font-canora",
+                                        folder.category === "clelie"
+                                            ? "fill-rose"
+                                            : "fill-blanc-rose"
+                                    ]}
+                                >
+                                    {folder.title}
+                                </text>
+
+                                <text
+                                    x="70" y="75"
+                                    text-anchor="middle"
+                                    font-size={folder.size}
+                                    class="fill-bordeaux font-inter font-bold"
+                                >
+                                    {folder.title}
+                                </text>
+
+                            </g>
+                        </g>
+
+                    </a>
+
+                </g>
+
+            </g>
+        ))}
+
+    </svg>
+
+</section>
+
+<style>
+    .folder-feedback {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.2s ease;
+    }
+
+    .folder-link[href]:hover .folder-feedback,
+    .folder-link:focus-visible .folder-feedback {
+        transform: scale(1.07);
+    }
+
+    .folder-link[href]:active .folder-feedback {
+        transform: scale(0.97);
+    }
+
+    .folder-link:focus {
+        outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .folder-feedback {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const media = gsap.matchMedia();
+    const isReturning = new URLSearchParams(location.search).has("dossiers");
+
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+
+        gsap.set(".falling-folder", {
+            y: -600,
+            rotation: -25,
+            transformOrigin: "center",
+        });
+
+        gsap.set("#folder-section", {
+            visibility: "visible",
+        });
+
+        const timeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#portfolio",
+                start: "top top",
+                end: "+=600",
+                pin: true,
+                scrub: 0.15,
+            }
+        });
+
+        // Chute des gros dossiers
+        timeline.to(".hero-folder", {
+            y: 650,
+            rotation: (i) => i % 2 === 0 ? 25 : -25,
+            duration: 0.5,
+            stagger: 0.04,
+            transformOrigin: "center",
+            ease: "power2.in",
+        });
+
+        // Chute des petits dossiers
+        timeline.to(".falling-folder", {
+            keyframes: [
+                { y: 0, rotation: 0, duration: 0.36, ease: "power2.in" },
+                { y: -5, duration: 0.07, ease: "power2.out" },
+                { y: 0, duration: 0.07, ease: "power2.inOut" },
+            ],
+            stagger: 0.05,
+        }, "-=0.15");
+
+        // Retour direct aux petits dossiers
+        if (isReturning) {
+            requestAnimationFrame(() => {
+                ScrollTrigger.refresh();
+                window.scrollTo(0, timeline.scrollTrigger!.end);
+                timeline.progress(1);
+            });
+        }
+
+    });
+
+    media.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set("#portfolio", { height: "auto" });
+
+        gsap.set("#hero-section, #folder-section", {
+            position: "relative",
+            height: "100svh",
+            visibility: "visible",
+        });
+
+        if (isReturning) {
+            document.querySelector("#folder-section")?.scrollIntoView();
+        }
+    });
+</script>

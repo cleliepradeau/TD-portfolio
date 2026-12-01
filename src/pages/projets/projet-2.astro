@@ -1,0 +1,22 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import projects from "../../database/projects.json";
+
+const project = projects.find(p => p.slug === "projet-2");
+
+if (!project) throw new Error("Projet introuvable");
+---
+
+<ProjectLayout project={project}>
+
+    <h1 class="mb-10 text-center text-5xl">{project.name}</h1>
+
+    <img
+        src={project.image}
+        alt={project.name}
+        class="mx-auto max-h-[60vh]"
+    />
+
+    <p class="mt-10 text-center">{project.description}</p>
+
+</ProjectLayout>
